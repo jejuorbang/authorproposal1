@@ -1,0 +1,561 @@
+/* ================================
+   Responsive Design
+   Breakpoints:
+   - Desktop: 1200px+
+   - Tablet: 768px - 1199px
+   - Mobile: 767px and below
+   ================================ */
+
+/* ================================
+   Tablet Styles (768px - 1199px)
+   ================================ */
+@media (max-width: 1199px) {
+    :root {
+        --section-padding: 60px;
+    }
+
+    .container {
+        padding: 0 30px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    /* Benefits Grid */
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    /* Collaboration Grid */
+    .collaboration-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* Support Diagram */
+    .support-diagram {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .center-circle {
+        width: 250px;
+        height: 250px;
+        padding: 30px;
+    }
+
+    .center-circle h3 {
+        font-size: 28px;
+    }
+
+    .center-list li {
+        font-size: 13px;
+    }
+
+    /* Contact Grid */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+/* ================================
+   Mobile Styles (767px and below)
+   ================================ */
+@media (max-width: 767px) {
+    :root {
+        --section-padding: 40px;
+    }
+
+    .container {
+        padding: 0 20px;
+    }
+
+    /* Typography */
+    .section-title {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+
+    .section-subtitle {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    /* ================================
+       Header Navigation - Mobile
+       ================================ */
+    .navbar {
+        padding: 15px 0;
+    }
+
+    .logo-image {
+        height: 40px;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+        z-index: 1001;
+    }
+
+    .mobile-menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .mobile-menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: var(--white);
+        flex-direction: column;
+        padding: 80px 30px 30px;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: right 0.3s ease;
+        gap: 0;
+        z-index: 1000;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-menu li {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 15px 20px;
+        width: 100%;
+    }
+
+    .nav-menu a.nav-cta {
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    /* ================================
+       Hero Section - Mobile
+       ================================ */
+    .hero-section {
+        min-height: 500px;
+    }
+
+    .hero-content {
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .hero-slogan {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+        line-height: 1.5;
+    }
+
+    .scroll-indicator {
+        bottom: 30px;
+        font-size: 28px;
+    }
+
+    /* ================================
+       About Section - Mobile
+       ================================ */
+    .section-tagline {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .about-text {
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    .about-text .highlight {
+        font-size: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .stat-card {
+        padding: 25px;
+    }
+
+    .stat-icon {
+        font-size: 40px;
+    }
+
+    .stat-number {
+        font-size: 36px;
+    }
+
+    .stat-unit {
+        font-size: 18px;
+    }
+
+    .stat-label {
+        font-size: 14px;
+    }
+
+    /* ================================
+       Philosophy Section - Mobile
+       ================================ */
+    .philosophy-section {
+        min-height: 400px;
+        padding: 50px 0;
+    }
+
+    .philosophy-motto {
+        font-size: 24px;
+        margin: 20px 0;
+    }
+
+    .philosophy-text {
+        font-size: 20px;
+        line-height: 1.8;
+    }
+
+    .philosophy-text strong {
+        font-size: 22px;
+    }
+
+    /* ================================
+       Benefits Section - Mobile
+       ================================ */
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .benefit-card {
+        padding: 30px 25px;
+    }
+
+    .benefit-icon {
+        font-size: 48px;
+    }
+
+    .benefit-title {
+        font-size: 20px;
+    }
+
+    .benefit-description {
+        font-size: 15px;
+    }
+
+    /* ================================
+       Collaboration Section - Mobile
+       ================================ */
+    .collaboration-diagram {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .collab-shape-box {
+        width: 200px;
+        height: 200px;
+        padding: 35px 25px;
+    }
+
+    .collab-shape-box h3 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        margin-top: 12px;
+    }
+
+    .square-accent {
+        width: 45px;
+        height: 45px;
+    }
+
+    .circle-accent {
+        width: 45px;
+        height: 45px;
+    }
+
+    .triangle-accent {
+        border-left: 26px solid transparent;
+        border-right: 26px solid transparent;
+        border-bottom: 45px solid var(--secondary-blue);
+    }
+
+    .shape-list li {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .collaboration-flow {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* ================================
+       B2B Section - Mobile
+       ================================ */
+    .section-subtitle-orange {
+        font-size: 16px;
+    }
+
+    .b2b-process {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .b2b-column {
+        padding: 30px 20px;
+    }
+
+    .b2b-column h4 {
+        font-size: 20px;
+    }
+
+    .b2b-desc p {
+        font-size: 14px;
+    }
+
+    /* ================================
+       Collaboration Types Section - Mobile
+       ================================ */
+    .collab-types-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .collab-type-card {
+        padding: 30px 25px;
+    }
+
+    .collab-type-card h3 {
+        font-size: 20px;
+    }
+
+    .collab-type-subtitle {
+        font-size: 14px;
+    }
+
+    .collab-type-list li {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    /* ================================
+       Contact Section - Mobile
+       ================================ */
+    .contact-illustration-circle {
+        width: 180px;
+        height: 180px;
+        border: 4px solid var(--white);
+        margin-bottom: 20px;
+    }
+    .contact-motto {
+        font-size: 18px;
+    }
+
+    .contact-title {
+        font-size: 28px;
+    }
+
+    .contact-description {
+        font-size: 16px;
+    }
+
+    .btn-large {
+        font-size: 18px;
+        padding: 15px 40px;
+    }
+
+    .contact-info-simple {
+        padding: 30px 20px;
+    }
+
+    .contact-info-simple .contact-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .contact-info-simple .contact-item i {
+        font-size: 18px;
+    }
+
+    .contact-info-simple .contact-item span,
+    .contact-info-simple .contact-item a {
+        font-size: 14px;
+    }
+
+    .contact-details span,
+    .contact-details a {
+        font-size: 14px;
+    }
+
+    .contact-cta {
+        margin-top: 30px;
+        gap: 12px;
+    }
+
+    .contact-cta .btn {
+        padding: 12px 25px;
+        font-size: 15px;
+    }
+
+    .logo-shapes-img {
+        width: 100px;
+    }
+
+    .brand-tagline {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .illustration-text {
+        padding: 20px;
+    }
+
+    .illustration-text p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    /* ================================
+       Footer - Mobile
+       ================================ */
+    .footer {
+        padding: 25px 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .copyright,
+    .footer-links a {
+        font-size: 13px;
+    }
+
+    /* ================================
+       Buttons - Mobile
+       ================================ */
+    .btn {
+        padding: 12px 28px;
+        font-size: 15px;
+    }
+}
+
+/* ================================
+   Extra Small Mobile (480px and below)
+   ================================ */
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .about-text {
+        font-size: 16px;
+    }
+
+    .philosophy-text {
+        font-size: 18px;
+    }
+
+    .philosophy-text strong {
+        font-size: 20px;
+    }
+
+    .benefit-card {
+        padding: 25px 20px;
+    }
+
+    .support-list li {
+        font-size: 14px;
+    }
+
+    .center-circle {
+        width: 200px;
+        height: 200px;
+        padding: 20px;
+    }
+
+    .center-circle h3 {
+        font-size: 20px;
+    }
+
+    .center-list li {
+        font-size: 11px;
+    }
+}
+
+/* ================================
+   Landscape Mobile Orientation
+   ================================ */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero-section {
+        min-height: 100vh;
+    }
+
+    .hero-title {
+        font-size: 28px;
+    }
+
+    .scroll-indicator {
+        bottom: 20px;
+        font-size: 24px;
+    }
+}
+
+/* ================================
+   Print Styles
+   ================================ */
+@media print {
+    .navbar,
+    .scroll-indicator,
+    .footer {
+        display: none;
+    }
+
+    .hero-section {
+        height: auto;
+        min-height: auto;
+        page-break-after: always;
+    }
+
+    .section {
+        page-break-inside: avoid;
+    }
+
+    * {
+        background: white !important;
+        color: black !important;
+    }
+}

@@ -1,0 +1,537 @@
+/* ================================
+   Animations & Transitions
+   ================================ */
+
+/* ================================
+   Keyframe Animations
+   ================================ */
+
+/* Bounce animation for scroll indicator */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) translateX(-50%);
+    }
+    40% {
+        transform: translateY(-20px) translateX(-50%);
+    }
+    60% {
+        transform: translateY(-10px) translateX(-50%);
+    }
+}
+
+/* Fade in from bottom */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Scale in */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Pulse animation */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Glow effect */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(255, 184, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 184, 0, 0.8), 0 0 30px rgba(255, 184, 0, 0.6);
+    }
+}
+
+/* Rotate */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ================================
+   Fade-in Elements (Intersection Observer)
+   ================================ */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stat Cards */
+.stat-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.stat-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger animation for stat cards */
+.stat-card:nth-child(1) { transition-delay: 0.1s; }
+.stat-card:nth-child(2) { transition-delay: 0.2s; }
+.stat-card:nth-child(3) { transition-delay: 0.3s; }
+.stat-card:nth-child(4) { transition-delay: 0.4s; }
+.stat-card:nth-child(5) { transition-delay: 0.5s; }
+.stat-card:nth-child(6) { transition-delay: 0.6s; }
+
+/* Benefit Cards */
+.benefit-card {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.benefit-card.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.benefit-card:nth-child(1) { transition-delay: 0.1s; }
+.benefit-card:nth-child(2) { transition-delay: 0.2s; }
+.benefit-card:nth-child(3) { transition-delay: 0.3s; }
+.benefit-card:nth-child(4) { transition-delay: 0.4s; }
+.benefit-card:nth-child(5) { transition-delay: 0.5s; }
+
+/* Collaboration Cards */
+.collab-card {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.collab-card.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.collab-card:nth-child(2) {
+    transform: translateX(30px);
+}
+
+.collab-card:nth-child(2).visible {
+    transform: translateX(0);
+}
+
+/* Shape Box Animations */
+.collab-shape-box {
+    animation: shapeFloat 3s ease-in-out infinite;
+}
+
+.square-box {
+    animation-delay: 0s;
+}
+
+.circle-box {
+    animation-delay: 0.5s;
+}
+
+.triangle-box {
+    animation-delay: 1s;
+}
+
+@keyframes shapeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.collab-shape-box:hover {
+    animation: none;
+}
+
+.shape-accent-small {
+    animation: accentGlow 2s ease-in-out infinite;
+}
+
+@keyframes accentGlow {
+    0%, 100% {
+        opacity: 1;
+        filter: brightness(1);
+    }
+    50% {
+        opacity: 0.8;
+        filter: brightness(1.3);
+    }
+}
+
+/* ================================
+   Hero Section Animations
+   ================================ */
+.hero-content {
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+.hero-slogan {
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+.hero-title {
+    animation: fadeInUp 1s ease 0.6s both;
+}
+
+.hero-cta {
+    animation: fadeInUp 1s ease 0.8s both;
+}
+
+.scroll-indicator {
+    animation: bounce 2s infinite;
+}
+
+/* ================================
+   Button Hover Effects
+   ================================ */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* ================================
+   Card Hover Effects
+   ================================ */
+.stat-card,
+.benefit-card,
+.collab-card {
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover,
+.benefit-card:hover,
+.collab-card:hover {
+    transform: translateY(-8px);
+}
+
+/* ================================
+   Icon Animations
+   ================================ */
+.stat-icon,
+.benefit-icon {
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.stat-card:hover .stat-icon,
+.benefit-card:hover .benefit-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* ================================
+   Logo Animations
+   ================================ */
+.logo-image {
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo-image:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.logo-shapes-img {
+    transition: transform 0.3s ease;
+}
+
+.logo-shapes-img:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* ================================
+   Navigation Link Animations
+   ================================ */
+.nav-menu a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:not(.nav-cta)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-yellow);
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:not(.nav-cta):hover::after,
+.nav-menu a:not(.nav-cta).active::after {
+    width: 100%;
+}
+
+/* ================================
+   Process Flow Animations
+   ================================ */
+.process-flow i {
+    animation: pulse 2s ease infinite;
+}
+
+.collab-card:hover .process-flow i {
+    animation: none;
+    color: var(--primary-yellow);
+}
+
+/* ================================
+   Support Section Animations
+   ================================ */
+.support-column {
+    transition: all 0.3s ease;
+}
+
+.support-column:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.center-circle {
+    transition: all 0.5s ease;
+}
+
+.center-circle:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+/* ================================
+   Contact Section Animations
+   ================================ */
+.contact-item {
+    transition: transform 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateX(5px);
+}
+
+.contact-item i {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.contact-item:hover i {
+    color: var(--secondary-blue);
+    transform: scale(1.2);
+}
+
+/* ================================
+   Loading Animation
+   ================================ */
+body {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+body.loaded {
+    opacity: 1;
+}
+
+/* ================================
+   Background Animations
+   ================================ */
+.hero-background {
+    animation: scaleIn 1s ease both;
+}
+
+/* ================================
+   Smooth Transitions for All Elements
+   ================================ */
+* {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ================================
+   Reduced Motion (Accessibility)
+   ================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .scroll-indicator {
+        animation: none;
+    }
+
+    .hero-content,
+    .hero-title,
+    .hero-cta {
+        animation: none;
+    }
+}
+
+/* ================================
+   Scroll Progress Indicator (Optional)
+   ================================ */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary-yellow), var(--secondary-blue));
+    z-index: 9999;
+    transition: width 0.1s ease;
+}
+
+/* ================================
+   Custom Cursor Effect (Optional for Desktop)
+   ================================ */
+@media (min-width: 1024px) {
+    .btn,
+    .nav-menu a,
+    .contact-item a {
+        cursor: pointer;
+    }
+
+    .btn:hover,
+    .nav-menu a:hover {
+        cursor: pointer;
+    }
+}
+
+/* ================================
+   Skeleton Loading (Optional)
+   ================================ */
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--light-gray) 25%,
+        #e0e0e0 50%,
+        var(--light-gray) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease infinite;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ================================
+   Tooltip Animation (Optional)
+   ================================ */
+.tooltip {
+    position: relative;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    padding: 8px 12px;
+    background-color: var(--dark-gray);
+    color: var(--white);
+    font-size: 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
